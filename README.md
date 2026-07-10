@@ -55,18 +55,20 @@ sudo nano caf.env
 sudo bash install.sh
 ```
 
+> Example values use [RFC 5737](https://datatracker.ietf.org/doc/html/rfc5737) TEST-NET (`192.0.2.0/24`) and [RFC 3849](https://datatracker.ietf.org/doc/html/rfc3849) documentation IPv6 (`2001:db8::/32`). Replace with your lab addresses in `caf.env`.
+
 ## Configuration (`caf.env`)
 
 ```bash
-CAF_HOSTNAME=caf-st-01.test.lab
-CAF_IP=192.168.1.54
+CAF_HOSTNAME=caf.example.lab
+CAF_IP=192.0.2.54
 ENABLE_IPV6_NETPLAN=1
 ENABLE_IPV6_NDP=1
 ENABLE_DASHBOARD=1
 ENABLE_RUNNER_PATCH=1
 IPV6_INTERFACE=ens192
-IPV6_ADDRESS=2600:1700:21f8:7ec0::54/64
-IPV6_GATEWAY=2600:1700:21f8:7ec0::10
+IPV6_ADDRESS=2001:db8:acad:1::54/64
+IPV6_GATEWAY=2001:db8:acad:1::1
 # RADKIT_PASSWORD=...   # optional — fixes RADKit crash loop
 ```
 

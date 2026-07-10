@@ -13,14 +13,14 @@ CAF_IP  netascode.CAF_HOSTNAME
 CAF_IP  platdocs.CAF_HOSTNAME
 ```
 
-Example:
+Example (RFC 5737 documentation IPv4 `192.0.2.54`):
 
 ```
-192.168.1.54  caf-st-01.test.lab
-192.168.1.54  gitlab.caf-st-01.test.lab
-192.168.1.54  minio.caf-st-01.test.lab
-192.168.1.54  vscode.caf-st-01.test.lab
-192.168.1.54  radkit.caf-st-01.test.lab
-192.168.1.54  netascode.caf-st-01.test.lab
-192.168.1.54  platdocs.caf-st-01.test.lab
+192.0.2.54  caf.example.lab
+192.0.2.54  gitlab.caf.example.lab
+192.0.2.54  minio.caf.example.lab
+192.0.2.54  vscode.caf.example.lab
+192.0.2.54  radkit.caf.example.lab
+192.0.2.54  netascode.caf.example.lab
+192.0.2.54  platdocs.caf.example.lab
 ```

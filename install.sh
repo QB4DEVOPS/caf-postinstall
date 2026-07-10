@@ -245,9 +245,9 @@ step_dashboard() {
   mkdir -p /opt/caf/dashboard
   cp "${dash_src}/index.html" /opt/caf/dashboard/index.html
   cp "${dash_src}/docker-compose.yml" /opt/caf/dashboard/docker-compose.yml
-  sed -i "s/caf-st-01.test.lab/${CAF_HOSTNAME}/g" /opt/caf/dashboard/docker-compose.yml
-  sed -i "s/caf-st-01.test.lab/${CAF_HOSTNAME}/g" /opt/caf/dashboard/index.html
-  sed -i "s/192.168.1.54/${CAF_IP}/g" /opt/caf/dashboard/index.html
+  sed -i "s/caf.example.lab/${CAF_HOSTNAME}/g" /opt/caf/dashboard/docker-compose.yml
+  sed -i "s/caf.example.lab/${CAF_HOSTNAME}/g" /opt/caf/dashboard/index.html
+  sed -i "s/192.0.2.54/${CAF_IP}/g" /opt/caf/dashboard/index.html
   chmod 644 /opt/caf/dashboard/index.html
   docker compose -f /opt/caf/dashboard/docker-compose.yml up -d
 }

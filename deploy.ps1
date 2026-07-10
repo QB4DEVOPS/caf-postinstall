@@ -1,6 +1,6 @@
 # Deploy caf-postinstall to the CAF VM and run install.sh
 param(
-    [string]$VmIp = "192.168.1.54",
+    [string]$VmIp = "192.0.2.54",
     [int]$VmPort = 2022,
     [string]$SshKey = "$env:USERPROFILE\.ssh\caf_key",
     [string]$VmUser = "ubuntu"
