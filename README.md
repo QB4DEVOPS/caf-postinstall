@@ -4,7 +4,7 @@ Post-install automation for **Cisco CAF v1.31.0** standalone labs (`CONTROLLER_T
 
 Run once after `caf install`, or re-run safely — all steps are idempotent.
 
-**Repository:** [cx-usps-auto/caf-postinstall](https://wwwin-github.cisco.com/cx-usps-auto/caf-postinstall)
+**Repository:** [cx-usps-auto/sac-rohosfor-caf-postinstall](https://wwwin-github.cisco.com/cx-usps-auto/sac-rohosfor-caf-postinstall)
 
 ## What it fixes
 
@@ -36,8 +36,8 @@ Run once after `caf install`, or re-run safely — all steps are idempotent.
 ## Quick start (from Windows)
 
 ```powershell
-git clone https://wwwin-github.cisco.com/cx-usps-auto/caf-postinstall.git
-cd caf-postinstall
+git clone https://wwwin-github.cisco.com/cx-usps-auto/sac-rohosfor-caf-postinstall.git
+cd sac-rohosfor-caf-postinstall
 Copy-Item caf.env.example caf.env
 # Edit caf.env — set CAF_HOSTNAME and CAF_IP
 
@@ -47,8 +47,8 @@ Copy-Item caf.env.example caf.env
 ## Quick start (on the VM)
 
 ```bash
-git clone https://wwwin-github.cisco.com/cx-usps-auto/caf-postinstall.git
-cd caf-postinstall
+git clone https://wwwin-github.cisco.com/cx-usps-auto/sac-rohosfor-caf-postinstall.git
+cd sac-rohosfor-caf-postinstall
 sudo cp caf.env.example caf.env
 sudo nano caf.env
 sudo bash install.sh
