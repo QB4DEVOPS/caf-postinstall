@@ -1,0 +1,36 @@
+version: '3'
+
+services:
+  netascode:
+    container_name: netascode
+    restart: always
+    image: caf-sac/netascode-doc:1.0.1
+    expose:
+      - 80
+    labels:
+      traefik.enable: "true"
+      traefik.http.routers.netascode.rule: "Host(`netascode.${CAF_HOSTNAME}`)"
+      traefik.http.routers.netascode.entrypoints: "http,https"
+      traefik.http.middlewares.redirect-netascode.redirectregex.regex: "^https://netascode.${CAF_HOSTNAME}/?$"
+      traefik.http.middlewares.redirect-netascode.redirectregex.replacement: "https://netascode.${CAF_HOSTNAME}/netascode/"
+      traefik.http.middlewares.redirect-netascode.redirectregex.permanent: "true"
+      traefik.http.services.netascodeservice.loadbalancer.server.port: "80"
+      traefik.http.routers.netascode.tls: "true"
+      traefik.http.middlewares.strip-netascode.stripprefix.prefixes: "/netascode"
+      traefik.http.routers.netascode.middlewares: "redirect-netascode,strip-netascode,security-headers@docker"
+      traefik.http.middlewares.security-headers.headers.stsSeconds: "31536000"
+      traefik.http.middlewares.security-headers.headers.stsIncludeSubdomains: "true"
+      traefik.http.middlewares.security-headers.headers.stsPreload: "true"
+      traefik.http.middlewares.security-headers.headers.forceSTSHeader: "true"
+      traefik.http.middlewares.security-headers.headers.contentSecurityPolicy: "default-src 'self'; frame-ancestors 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' wss:; font-src 'self'"
+      traefik.http.middlewares.security-headers.headers.contentTypeNosniff: "true"
+      traefik.http.middlewares.security-headers.headers.customResponseHeaders.Server: ""
+    networks:
+      - internal
+      - proxy
+
+networks:
+  proxy:
+    external: true
+  internal:
+    external: false

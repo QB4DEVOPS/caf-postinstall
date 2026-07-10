@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CAF Dashboard — caf-st-01</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #00bceb 0%, #005073 100%);
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      box-shadow: 0 4px 24px rgba(0,188,235,0.2);
+    }
+
+    header svg { flex-shrink: 0; }
+
+    header h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    header p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.75);
+      margin-top: 0.2rem;
+    }
+
+    .status-bar {
+      background: #161b22;
+      border-bottom: 1px solid #21262d;
+      padding: 0.6rem 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: #8b949e;
+    }
+
+    .status-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #3fb950;
+      box-shadow: 0 0 6px #3fb950;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 2.5rem auto;
+      padding: 0 2rem;
+    }
+
+    .section-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #8b949e;
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 10px;
+      padding: 1.4rem 1.5rem;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .card:hover {
+      border-color: #00bceb;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,188,235,0.12);
+    }
+
+    .card-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.25rem;
+    }
+
+    .card-body { flex: 1; min-width: 0; }
+
+    .card-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+
+    .card-desc {
+      font-size: 0.78rem;
+      color: #8b949e;
+      margin-top: 0.25rem;
+      line-height: 1.4;
+    }
+
+    .card-url {
+      font-size: 0.72rem;
+      color: #00bceb;
+      margin-top: 0.4rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badge {
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: 20px;
+      background: rgba(63,185,80,0.15);
+      color: #3fb950;
+      border: 1px solid rgba(63,185,80,0.3);
+      margin-top: 0.4rem;
+      display: inline-block;
+    }
+
+    .badge.warn {
+      background: rgba(210,153,34,0.15);
+      color: #d29922;
+      border-color: rgba(210,153,34,0.3);
+    }
+
+    /* Icon colours */
+    .ic-gitlab   { background: rgba(226,67,41,0.15);  color: #e24329; }
+    .ic-vscode   { background: rgba(0,122,204,0.15);  color: #007acc; }
+    .ic-minio    { background: rgba(198,50,53,0.15);  color: #c63235; }
+    .ic-radkit   { background: rgba(0,188,235,0.15);  color: #00bceb; }
+    .ic-docs     { background: rgba(63,185,80,0.15);  color: #3fb950; }
+    .ic-traefik  { background: rgba(150,100,255,0.15);color: #9664ff; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.75rem;
+      color: #30363d;
+      border-top: 1px solid #21262d;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+    <rect width="44" height="44" rx="10" fill="rgba(255,255,255,0.15)"/>
+    <path d="M22 8L34 14V22C34 28.6 28.8 34.7 22 36C15.2 34.7 10 28.6 10 22V14L22 8Z" fill="white" opacity="0.9"/>
+  </svg>
+  <div>
+    <h1>Common Automation Framework</h1>
+    <p>caf-st-01.test.lab &nbsp;·&nbsp; v1.31.0 &nbsp;·&nbsp; 192.168.1.54</p>
+  </div>
+</header>
+
+<div class="status-bar">
+  <div class="status-dot"></div>
+  All systems operational
+</div>
+
+<main>
+
+  <div class="section-title">Core Services</div>
+  <div class="grid">
+
+    <a class="card" href="https://gitlab.caf-st-01.test.lab" target="_blank">
+      <div class="card-icon ic-gitlab">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M22.65 14.39L12 22.13 1.35 14.39a.84.84 0 0 1-.3-.94l1.22-3.78 2.44-7.51A.42.42 0 0 1 4.82 2a.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.49h8.1l2.44-7.51a.42.42 0 0 1 .11-.18.43.43 0 0 1 .58 0 .42.42 0 0 1 .11.18l2.44 7.51 1.22 3.78a.84.84 0 0 1-.3.94z"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-name">GitLab</div>
+        <div class="card-desc">Repository hosting &amp; CI/CD pipelines</div>
+        <div class="card-url">gitlab.caf-st-01.test.lab</div>
+        <div class="badge">Healthy</div>
+      </div>
+    </a>
+
+    <a class="card" href="https://vscode.caf-st-01.test.lab" target="_blank">
+      <div class="card-icon ic-vscode">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M23.15 2.587L18.21.21a1.49 1.49 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.49 1.49 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 19.88V4.12a1.5 1.5 0 0 0-.85-1.533zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-name">VS Code</div>
+        <div class="card-desc">Browser-based development environment</div>
+        <div class="card-url">vscode.caf-st-01.test.lab</div>
+        <div class="badge">Running</div>
+      </div>
+    </a>
+
+    <a class="card" href="https://minio.caf-st-01.test.lab" target="_blank">
+      <div class="card-icon ic-minio">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M11.18 0a1.2 1.2 0 0 0-.76.27L1.08 7.9A1.2 1.2 0 0 0 .68 9v6a1.2 1.2 0 0 0 .4 1.1l9.34 7.63a1.2 1.2 0 0 0 1.52 0l9.34-7.63a1.2 1.2 0 0 0 .4-1.1V9a1.2 1.2 0 0 0-.4-1.1L12.94.27A1.2 1.2 0 0 0 11.18 0z"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-name">MinIO</div>
+        <div class="card-desc">S3-compatible object storage &amp; runner cache</div>
+        <div class="card-url">minio.caf-st-01.test.lab</div>
+        <div class="badge">Running</div>
+      </div>
+    </a>
+
+    <a class="card" href="https://radkit.caf-st-01.test.lab" target="_blank">
+      <div class="card-icon ic-radkit">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-name">RADKit</div>
+        <div class="card-desc">Rapid Application Development toolkit</div>
+        <div class="card-url">radkit.caf-st-01.test.lab</div>
+        <div class="badge">Running</div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="section-title">Documentation</div>
+  <div class="grid">
+
+    <a class="card" href="https://netascode.caf-st-01.test.lab" target="_blank">
+      <div class="card-icon ic-docs">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11z"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Netascode Docs</div>
+        <div class="card-desc">Network as Code reference documentation</div>
+        <div class="card-url">netascode.caf-st-01.test.lab</div>
+        <div class="badge">Running</div>
+      </div>
+    </a>
+
+    <a class="card" href="https://platdocs.caf-st-01.test.lab" target="_blank">
+      <div class="card-icon ic-docs">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Platform Docs</div>
+        <div class="card-desc">CAF platform guides &amp; how-tos</div>
+        <div class="card-url">platdocs.caf-st-01.test.lab</div>
+        <div class="badge">Running</div>
+      </div>
+    </a>
+
+    <a class="card" href="http://192.168.1.54:8080/dashboard/" target="_blank">
+      <div class="card-icon ic-traefik">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="card-body">
+        <div class="card-name">Traefik</div>
+        <div class="card-desc">Reverse proxy dashboard &amp; routing status</div>
+        <div class="card-url">192.168.1.54:8080</div>
+        <div class="badge warn">HTTP only</div>
+      </div>
+    </a>
+
+  </div>
+
+</main>
+
+<footer>CAF v1.31.0 &nbsp;·&nbsp; caf-st-01.test.lab &nbsp;·&nbsp; Cisco Services as Code</footer>
+
+</body>
+</html>
