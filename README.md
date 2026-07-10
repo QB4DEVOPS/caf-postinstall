@@ -4,7 +4,7 @@ Post-install automation for **Cisco CAF v1.31.0** standalone labs (`CONTROLLER_T
 
 Run once after `caf install`, or re-run safely — all steps are idempotent.
 
-**Repository:** [cx-usps-auto/sac-rohosfor-caf-postinstall](https://wwwin-github.cisco.com/cx-usps-auto/sac-rohosfor-caf-postinstall)
+**Repository:** [QB4DEVOPS/caf-postinstall](https://github.com/QB4DEVOPS/caf-postinstall)
 
 ## What it fixes
 
