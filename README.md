@@ -37,8 +37,8 @@ Run once after `caf install`, or re-run safely — all steps are idempotent.
 ## Quick start (from Windows)
 
 ```powershell
-git clone https://wwwin-github.cisco.com/cx-usps-auto/sac-rohosfor-caf-postinstall.git
-cd sac-rohosfor-caf-postinstall
+git clone https://github.com/QB4DEVOPS/caf-postinstall.git
+cd caf-postinstall
 Copy-Item caf.env.example caf.env
 # Edit caf.env — set CAF_HOSTNAME and CAF_IP
 
@@ -48,8 +48,8 @@ Copy-Item caf.env.example caf.env
 ## Quick start (on the VM)
 
 ```bash
-git clone https://wwwin-github.cisco.com/cx-usps-auto/sac-rohosfor-caf-postinstall.git
-cd sac-rohosfor-caf-postinstall
+git clone https://github.com/QB4DEVOPS/caf-postinstall.git
+cd caf-postinstall
 sudo cp caf.env.example caf.env
 sudo nano caf.env
 sudo bash install.sh
@@ -108,6 +108,3 @@ Hostnames and IP in `index.html` and `docker-compose.yml` are rewritten by `inst
 | Platdocs does not survive reboot | `restart: always` patch |
 | IPv6 unreachable from CAF server | NDP ip6tables fix + netplan dual-stack |
 
-## Contributing
-
-CX US Public Sector automation team — issues and PRs welcome in this org.
