@@ -12,6 +12,7 @@ fi
 : "${CAF_HOSTNAME:?Set CAF_HOSTNAME in caf.env}"
 : "${CAF_IP:?Set CAF_IP in caf.env}"
 ENABLE_IPV6_NDP="${ENABLE_IPV6_NDP:-1}"
+ENABLE_IPV6_NETPLAN="${ENABLE_IPV6_NETPLAN:-0}"
 ENABLE_DASHBOARD="${ENABLE_DASHBOARD:-1}"
 ENABLE_RUNNER_PATCH="${ENABLE_RUNNER_PATCH:-1}"
 
@@ -206,6 +207,18 @@ step_runner() {
   docker restart gitlab-runner-2 2>/dev/null || docker restart gitlab-runner 2>/dev/null || true
 }
 
+step_ipv6_netplan() {
+  if [[ "${ENABLE_IPV6_NETPLAN}" != "1" ]]; then
+    echo "  skipped (ENABLE_IPV6_NETPLAN=0)"
+    return
+  fi
+  log "IPv6 netplan (dual-stack)"
+  export IPV6_ADDRESS="${IPV6_ADDRESS:-}"
+  export IPV6_GATEWAY="${IPV6_GATEWAY:-}"
+  export IPV6_INTERFACE="${IPV6_INTERFACE:-ens192}"
+  python3 "${SCRIPT_DIR}/scripts/configure-ipv6-netplan.py"
+}
+
 step_ipv6_ndp() {
   if [[ "${ENABLE_IPV6_NDP}" != "1" ]]; then
     echo "  skipped (ENABLE_IPV6_NDP=0)"
@@ -271,6 +284,7 @@ main() {
   step_platdocs
   step_radkit_password
   step_runner
+  step_ipv6_netplan
   step_ipv6_ndp
   step_dashboard
   step_verify

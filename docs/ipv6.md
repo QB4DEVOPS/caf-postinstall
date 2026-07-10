@@ -1,0 +1,45 @@
+# IPv6 on the CAF Server
+
+CAF v1.31.0 does not ship dual-stack networking or working IPv6 firewall rules for lab management. Two separate fixes are required.
+
+## 1. Netplan — dual-stack addressing (Step 12)
+
+Makes the CAF VM reachable over IPv6 and able to route to lab devices.
+
+Set in `caf.env`:
+
+```bash
+ENABLE_IPV6_NETPLAN=1
+IPV6_INTERFACE=ens192
+IPV6_ADDRESS=2600:1700:21f8:7ec0::54/64
+IPV6_GATEWAY=2600:1700:21f8:7ec0::10
+```
+
+`install.sh` runs `scripts/configure-ipv6-netplan.py`, which idempotently updates `/etc/netplan/50-netcfg.yaml` and runs `netplan apply`. Survives reboot.
+
+Confirm interface name with `ip link` — may not be `ens192` on every VM.
+
+## 2. NDP firewall fix (Step 13)
+
+Even with netplan configured, the Ansible-managed `ip6tables` rules block **NDP** (ICMPv6 neighbor discovery). Symptom: `ping6` to the gateway or lab devices fails; GitLab runner cannot SSH to IPv6-managed routers.
+
+`install.sh` runs `scripts/fix-ipv6-ndp.sh` when `ENABLE_IPV6_NDP=1` (default). It inserts `CAF_NDP_FIX` rules and saves via `netfilter-persistent`.
+
+Verify after install:
+
+```bash
+ping6 -c 2 2600:1700:21f8:7ec0::10
+sudo ip6tables -L INPUT -n --line-numbers | head -3
+```
+
+## Required for CML / NaC IPv6 labs
+
+When using topogen with `--mgmt-ipv6-static` or IPv6-only management, **both** netplan and NDP fixes are required before `nac-apply` can reach devices.
+
+## Lab example (caf-st-01)
+
+| Setting | Value |
+|---------|-------|
+| IPv6 address | `2600:1700:21f8:7ec0::54/64` |
+| IPv6 gateway | `2600:1700:21f8:7ec0::10` |
+| IPv4 | `192.168.1.54` |

@@ -17,6 +17,7 @@ Run once after `caf install`, or re-run safely — all steps are idempotent.
 | Netascode | `stripprefix` middleware (fixes `/netascode/` 404) |
 | Platdocs | `restart: always` (survives reboot) |
 | Runner | `pull_policy`, `extra_hosts` in `config.toml` |
+| IPv6 netplan | Dual-stack address + default route on the VM |
 | IPv6 NDP | Persistent `ip6tables` rules for lab device reachability |
 | Dashboard | Deploy landing page from `dashboard/` |
 | `/etc/hosts` | Service hostnames on the CAF VM |
@@ -59,9 +60,13 @@ sudo bash install.sh
 ```bash
 CAF_HOSTNAME=caf-st-01.test.lab
 CAF_IP=192.168.1.54
+ENABLE_IPV6_NETPLAN=1
 ENABLE_IPV6_NDP=1
 ENABLE_DASHBOARD=1
 ENABLE_RUNNER_PATCH=1
+IPV6_INTERFACE=ens192
+IPV6_ADDRESS=2600:1700:21f8:7ec0::54/64
+IPV6_GATEWAY=2600:1700:21f8:7ec0::10
 # RADKIT_PASSWORD=...   # optional — fixes RADKit crash loop
 ```
 
@@ -71,6 +76,7 @@ ENABLE_RUNNER_PATCH=1
 2. Register runner: GitLab → **Admin → CI/CD → Runners → New instance runner**
 3. Enable **Run untagged jobs** on the runner
 4. Add Windows hosts entries — [docs/windows-hosts.md](docs/windows-hosts.md)
+5. IPv6 labs — [docs/ipv6.md](docs/ipv6.md)
 
 ## Repository layout
 
@@ -98,7 +104,7 @@ Hostnames and IP in `index.html` and `docker-compose.yml` are rewritten by `inst
 | MinIO/RADKit HTTP 500 via Traefik | `insecureSkipVerify` transport |
 | Netascode 404 at `/netascode/` | stripprefix overlay |
 | Platdocs does not survive reboot | `restart: always` patch |
-| IPv6 unreachable from CAF server | NDP ip6tables fix |
+| IPv6 unreachable from CAF server | NDP ip6tables fix + netplan dual-stack |
 
 ## Contributing
 
